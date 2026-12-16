@@ -1,25 +1,17 @@
 class Solution:
-    def deleteNode(self, head, key):
+    def splitList(self, head):
         if head is None:
-            return None
-        current = head
-        previous = None
-        while True:
-            if current.data == key:
-                break
-            previous = current
-            current = current.next
-            if current == head:
-                return head
-        if current.next == current:
-            return None
-        if current == head:
-            tail = head
-            while tail.next != head:
-                tail = tail.next
-            head = head.next
-            tail.next = head
-        else:
-            previous.next = current.next
-        current.next = None
-        return head
+            return None, None
+        if head.next == head:
+            return head, None
+        slow = head
+        fast = head
+        while fast.next != head and fast.next.next != head:
+            slow = slow.next
+            fast = fast.next.next
+        if fast.next.next == head:
+            fast = fast.next
+        second_head = slow.next
+        slow.next = head
+        fast.next = second_head
+        return head, second_head
